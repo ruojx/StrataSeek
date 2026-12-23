@@ -1,9 +1,16 @@
-<h1 align="center">StrataSeek</h1>
+<p align="center">
+  <img src="docs/assets/strataseek.svg" width="100%" alt="StrataSeek · Hybrid Retrieval">
+</p>
 
 <p align="center"><strong>中文 RAG 检索引擎 · 让 AI 找到原文，也看得出数据是否过期。</strong></p>
 
 <p align="center">
-  <code>Python 3.13</code> &nbsp; <code>FastAPI</code> &nbsp; <code>PostgreSQL + pgvector</code> &nbsp; <code>Redis</code> &nbsp; <a href="LICENSE"><code>MIT</code></a>
+  <a href="pyproject.toml"><img src="docs/assets/python.svg" height="28" alt="Python 3.13"></a>
+  <a href="strataseek/api/app.py"><img src="docs/assets/fastapi.svg" height="28" alt="FastAPI"></a>
+  <a href="strataseek/retrieval/pg/sql/hybrid_search.sql"><img src="docs/assets/pgvector.svg" height="28" alt="pgvector"></a>
+  <a href="strataseek/ingest/queue.py"><img src="docs/assets/redis.svg" height="28" alt="Redis"></a>
+  <a href="compose.yaml"><img src="docs/assets/docker.svg" height="28" alt="Docker"></a>
+  <a href="LICENSE"><img src="docs/assets/mit.svg" height="28" alt="MIT"></a>
 </p>
 
 <p align="center">
