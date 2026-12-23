@@ -2,7 +2,7 @@
 
 **为中文知识库提供带原文定位、权限过滤和事实核验的检索 API。** 用户提问后，StrataSeek 返回可引用的原文、适合模型阅读的上下文、结构化事实和拒答建议。上游应用负责生成最终答案。
 
-[快速开始](#快速开始) · [请求示例](#发起第一次检索) · [架构](#一次检索经过哪些步骤) · [接入自己的文档](docs/guide.md) · [评测与测试](#评测与测试) · [MIT](LICENSE)
+[快速开始](#快速开始) · [Windows PowerShell](#windows-powershell) · [请求示例](#发起第一次检索) · [架构](#一次检索经过哪些步骤) · [接入自己的文档](docs/guide.md) · [评测与测试](#评测与测试) · [MIT](LICENSE)
 
 ## 原文写着 80 元，核实价是 60 元，应该把哪个交给模型？
 
@@ -19,7 +19,42 @@
 
 ## 快速开始
 
-需要 **Git、Docker Compose v2、[uv](https://docs.astral.sh/uv/)、Bash、OpenSSL 和 curl**。推荐 Python 3.13，仓库已锁定依赖。以下命令适用于 macOS 和 Linux。
+推荐使用 Python 3.13，仓库已锁定依赖。首次运行需要联网下载依赖和容器镜像。**默认演示无需模型密钥，也不会调用付费模型。**
+
+### Windows PowerShell
+
+1. 安装 [Git for Windows](https://git-scm.com/install/windows)、[Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。如果已有 WinGet，可以用 `winget install --id=astral-sh.uv -e` 安装 uv。
+2. 启动 Docker Desktop，使用 Linux 容器。新开一个 **PowerShell** 窗口，依次执行下列命令。无需进入 WSL，也无需配置 Bash 或修改 PowerShell 执行策略。
+
+```powershell
+git --version
+uv --version
+docker compose version
+docker info --format '{{.OSType}}'
+```
+
+最后一条应输出 `linux`。进入准备存放项目的目录，第一次运行时克隆仓库。
+
+```powershell
+git clone https://github.com/ruojx/StrataSeek.git
+Set-Location .\StrataSeek
+$env:PYTHONUTF8 = '1'
+uv run --locked --extra dev --extra parse python -m examples.start
+```
+
+看到服务地址后，继续在当前 PowerShell 窗口中检查状态。
+
+```powershell
+docker compose ps
+Invoke-RestMethod -Uri 'http://127.0.0.1:18000/healthz' | Select-Object status, checks
+Start-Process 'http://127.0.0.1:18000/web/'
+```
+
+三个服务都应显示 `healthy`，健康接口返回 `ok`。可直接体验调试台，或继续[签发密钥并检索](#发起第一次检索)。遇到问题见 [Windows 排查指南](docs/guide.md#windows-常见问题)。
+
+### macOS 和 Linux
+
+安装 Git、Docker Compose v2、[uv](https://docs.astral.sh/uv/) 和 Bash 后，在终端执行。
 
 ```bash
 git clone https://github.com/ruojx/StrataSeek.git
@@ -27,7 +62,9 @@ cd StrataSeek
 bash examples/start.sh
 ```
 
-[启动脚本](examples/start.sh) 在首次运行时生成本地随机数据库密码，启动 PostgreSQL 和 Redis，执行迁移，导入三份虚构文档并构建 API 容器。首次运行需要联网下载依赖和镜像。**无需模型密钥，也不会调用付费模型。**
+### 启动后
+
+两个入口共用[启动脚本](examples/start.py)。它会在缺少 `.env` 时生成随机数据库密码，启动 PostgreSQL 和 Redis，执行迁移，导入三份虚构文档并构建 API 容器。请保留生成的 `.env`，仅在本机演示环境运行此脚本。
 
 | 入口 | 可以做什么 |
 | --- | --- |
@@ -39,7 +76,22 @@ bash examples/start.sh
 
 ## 发起第一次检索
 
+每一步只执行对应系统的代码块。Windows 请在同一个 PowerShell 窗口中操作。
+
 **1. 签发只能访问旅行攻略的密钥。** 在仓库根目录运行，保留当前终端。命令把密钥放入当前会话，不打印明文。每次执行都会新增一个调用身份记录。
+
+**Windows PowerShell**
+
+```powershell
+$env:STRATASEEK_URL = 'http://127.0.0.1:18000'
+$issued = uv run --no-sync python -m strataseek.scripts.create_api_key --caller demo --collections travel-guide --labels public
+$key = $issued | Where-Object { $_ -match '^ss_[A-Za-z0-9_-]+$' } | Select-Object -First 1
+if ($LASTEXITCODE -ne 0 -or -not $key) { throw '密钥签发失败，请检查数据库与演示集合。' }
+$env:STRATASEEK_KEY = $key
+$issued = $key = $null
+```
+
+**macOS / Linux**
 
 ```bash
 export STRATASEEK_URL=http://127.0.0.1:18000
@@ -50,6 +102,14 @@ export STRATASEEK_KEY
 
 **2. 运行 Python 客户端。** [SDK](sdk/strataseek_client.py) 只依赖 `httpx`，负责携带密钥、重试临时错误、解析响应和组装提示词。
 
+**Windows PowerShell**
+
+```powershell
+uv run --no-sync python .\sdk\example.py "星港观测站门票多少钱"
+```
+
+**macOS / Linux**
+
 ```bash
 bash examples/ask.sh "星港观测站门票多少钱"
 ```
@@ -57,6 +117,28 @@ bash examples/ask.sh "星港观测站门票多少钱"
 输出中应包含 `〔F1 门票价格〕`、核实值 `60` 和来源卡片。这里展示的是交给上游的证据，尚未调用生成模型。
 
 **3. 查看原始 JSON。** 修改 `collection` 为 `corp-policy` 再请求一次，这把密钥会收到 `403 forbidden`。
+
+**Windows PowerShell**
+
+```powershell
+$body = @{
+    collection = 'travel-guide'
+    query = '星港观测站门票多少钱'
+    top_k = 5
+} | ConvertTo-Json
+
+$request = @{
+    Uri = "$env:STRATASEEK_URL/v1/search"
+    Method = 'Post'
+    Headers = @{ Authorization = "Bearer $env:STRATASEEK_KEY" }
+    ContentType = 'application/json; charset=utf-8'
+    Body = [System.Text.Encoding]::UTF8.GetBytes($body)
+}
+$result = Invoke-RestMethod @request
+$result | ConvertTo-Json -Depth 10
+```
+
+**macOS / Linux**
 
 ```bash
 curl -sS "$STRATASEEK_URL/v1/search" \
@@ -102,7 +184,7 @@ flowchart TB
 
 ## 评测与测试
 
-先完成快速开始。测试中的权限用例需要本地 PostgreSQL、Redis 和演示数据。
+先完成快速开始。以下命令在 Windows PowerShell、macOS 和 Linux 中通用。测试中的权限用例需要本地 PostgreSQL、Redis 和演示数据。
 
 ```bash
 uv run --no-sync pytest tests/ -q

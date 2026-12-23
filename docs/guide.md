@@ -2,6 +2,21 @@
 
 [回到首页](../README.md) · [配置模板](../.env.example) · [接口定义](../strataseek/api/contracts.py)
 
+## Windows 常见问题
+
+请用 PowerShell 在包含 `compose.yaml` 的仓库根目录执行命令。已经克隆过的项目可以用 `git pull --ff-only` 更新，随后执行首页的启动命令。
+
+| 现象 | 处理方式 |
+| --- | --- |
+| 找不到 `git`、`uv` 或 `docker` | 安装后重新打开 PowerShell，用 `Get-Command git, uv, docker` 检查。 |
+| Docker 无法连接或运行 Windows 容器 | 启动 Docker Desktop，等待引擎就绪。检查 `docker info --format '{{.OSType}}'` 的输出是否为 `linux`。若提示 WSL 问题，按 [Docker Desktop 的 Windows 安装指南](https://docs.docker.com/desktop/setup/install/windows-install/) 核对系统要求。 |
+| 端口已占用 | 用 `Get-NetTCPConnection -State Listen -LocalPort 18000,15433,16380 -ErrorAction SilentlyContinue` 查占用。若是本项目已在运行，用 `docker compose ps` 检查即可。 |
+| 中文乱码或编码错误 | 在当前会话执行 `$env:PYTHONUTF8 = '1'` 和 `[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)`。发送中文 JSON 时参考首页的 UTF-8 字节写法。 |
+| 客户端提示缺少密钥 | 新窗口不继承之前会话的变量。重新设置 `$env:STRATASEEK_URL` 和 `$env:STRATASEEK_KEY`。重新签发会新增一个密钥，可用文末命令停用不再使用的旧密钥。 |
+| 服务未就绪 | 查看 `docker compose logs --tail 60 api postgres redis`。分享日志前检查并遮盖敏感信息。不要删除数据卷或重置数据库来排查启动问题。 |
+
+重启电脑后，打开 Docker Desktop 并进入仓库目录，运行 `docker compose start` 恢复已有容器。需要更新代码或重建镜像时，再按[首页 Windows 步骤](../README.md#windows-powershell)运行启动命令。
+
 ## 从一份文档开始
 
 在本地演示环境中，将一份允许公开的 Markdown、TXT 或 DOCX 文件放进 `corpus/travel-guide/`。例如，新增一份标题为「预约须知」的 Markdown，二级标题写「取消预约」，正文说明截止时间。
@@ -20,7 +35,7 @@ uv run --no-sync python -m strataseek.scripts.verify_citations
 
 使用**独立的新数据库和对应的新索引**。建议在新目录克隆一份，以不同的 Compose 项目名称管理数据卷。先在原目录运行 `docker compose stop` 让出端口，然后在新目录执行下列步骤。不要把演示库的哈希向量与真实模型向量混用，也不要在真实库执行演示脚本。
 
-1. 运行 `uv sync --locked --extra dev --extra parse`，将 `.env.example` 复制为 `.env`，生成独立的 `POSTGRES_PASSWORD`。可用 `openssl rand -hex 24` 生成。
+1. 运行 `uv sync --locked --extra dev --extra parse`，将 `.env.example` 复制为 `.env`，生成独立的 `POSTGRES_PASSWORD`。可用跨平台命令 `uv run --no-sync python -c "import secrets; print(secrets.token_hex(24))"` 生成，妥善保管输出。
 2. 设置 `EMBED_BACKEND=api`、`LLM_BASE_URL`、`LLM_API_KEY`、`MODEL_EMBED`，保持 `EMBED_DIM=1024`。默认 URL 指向百炼北京地域的 OpenAI 兼容接口。可选 `RERANK_BACKEND=api`，确认 `RERANK_URL` 和模型可用。未设置独立重排密钥时复用主密钥。
 3. 准备有权处理的文档，再运行以下命令。向量化、重排、抽取与裁判可能向服务商发送文本并产生费用。请先核对数据范围和供应商条款。
 
