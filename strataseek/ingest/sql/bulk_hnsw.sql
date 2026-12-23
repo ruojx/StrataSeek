@@ -1,0 +1,9 @@
+-- 3.4.11 仅供大批量离线导入时参考。日常增量导入无需执行。
+-- 下面两步仅为操作示例，需评估对所有集合的影响，确认备份与重建窗口后分步使用。
+-- 导入前
+-- DROP INDEX chunks_embed_hnsw;
+-- 导入完成后
+-- CREATE INDEX chunks_embed_hnsw ON chunks
+--   USING hnsw (embedding halfvec_cosine_ops)
+--   WITH (m = 16, ef_construction = 64)
+--   WHERE level = 1;
