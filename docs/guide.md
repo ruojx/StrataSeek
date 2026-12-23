@@ -11,11 +11,11 @@
 | 找不到 `git`、`uv` 或 `docker` | 安装后重新打开 PowerShell，用 `Get-Command git, uv, docker` 检查。 |
 | Docker 无法连接或运行 Windows 容器 | 启动 Docker Desktop，等待引擎就绪。检查 `docker info --format '{{.OSType}}'` 的输出是否为 `linux`。若提示 WSL 问题，按 [Docker Desktop 的 Windows 安装指南](https://docs.docker.com/desktop/setup/install/windows-install/) 核对系统要求。 |
 | 端口已占用 | 用 `Get-NetTCPConnection -State Listen -LocalPort 18000,15433,16380 -ErrorAction SilentlyContinue` 查占用。若是本项目已在运行，用 `docker compose ps` 检查即可。 |
-| 中文乱码或编码错误 | 在当前会话执行 `$env:PYTHONUTF8 = '1'` 和 `[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)`。发送中文 JSON 时参考首页的 UTF-8 字节写法。 |
+| 中文乱码或编码错误 | 在当前会话执行 `$env:PYTHONUTF8 = '1'` 和 `[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)`。发送中文 JSON 时参考[请求示例](quickstart.md#发起第一次检索)的 UTF-8 字节写法。 |
 | 客户端提示缺少密钥 | 新窗口不继承之前会话的变量。重新设置 `$env:STRATASEEK_URL` 和 `$env:STRATASEEK_KEY`。重新签发会新增一个密钥，可用文末命令停用不再使用的旧密钥。 |
 | 服务未就绪 | 查看 `docker compose logs --tail 60 api postgres redis`。分享日志前检查并遮盖敏感信息。不要删除数据卷或重置数据库来排查启动问题。 |
 
-重启电脑后，打开 Docker Desktop 并进入仓库目录，运行 `docker compose start` 恢复已有容器。需要更新代码或重建镜像时，再按[首页 Windows 步骤](../README.md#windows-powershell)运行启动命令。
+重启电脑后，打开 Docker Desktop 并进入仓库目录，运行 `docker compose start` 恢复已有容器。需要更新代码或重建镜像时，再按[Windows 启动步骤](quickstart.md#windows-powershell)运行启动命令。
 
 ## 从一份文档开始
 
@@ -46,7 +46,7 @@ uv run --no-sync python -m strataseek.scripts.ingest_corpus
 docker compose -p strataseek-live up -d --build --wait api
 ```
 
-重新按首页步骤签发此库的密钥。多次维护该实例时沿用 `-p strataseek-live`。更换向量模型要重新建立索引。用自己语料中的正反例改写[阈值标定脚本](../strataseek/scripts/calibrate_abstain.py)，先查看分数分布，再决定是否使用 `--write`。
+重新按[签发步骤](quickstart.md#发起第一次检索)创建此库的密钥。多次维护该实例时沿用 `-p strataseek-live`。更换向量模型要重新建立索引。用自己语料中的正反例改写[阈值标定脚本](../strataseek/scripts/calibrate_abstain.py)，先查看分数分布，再决定是否使用 `--write`。
 
 ## 为第三方文本增加事实核验
 
