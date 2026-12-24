@@ -15,7 +15,7 @@ StrataSeek 把这些工作放在检索端，统一交付一组 `Evidence`。这�
 平台用 **Python + FastAPI** 提供异步接口，**PostgreSQL + pgvector** 保存文档、向量、全文索引和事实记录，**Redis** 承担请求限流与可选的异步接入队列。默认 Docker Compose 启动这三个服务，批量导入和评测通过命令行运行。
 
 <p align="center">
-  <img src="assets/architecture.svg" width="100%" alt="StrataSeek 技术架构：文档入库与在线查询连接 PostgreSQL，向量和全文双路检索经 RRF 融合、可选重排与上下文扩展，返回证据、引用、事实和拒答建议。">
+  <img src="assets/architecture.svg" width="640" alt="StrataSeek 技术架构：文档入库与在线查询连接 PostgreSQL，向量和全文双路检索经 RRF 融合、可选重排与上下文扩展，返回证据、引用、事实和拒答建议。">
 </p>
 
 | 环节 | 负责的工作 | 源码入口 |

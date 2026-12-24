@@ -121,7 +121,7 @@ asyncio.run(main())
 ## 技术架构
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" width="100%" alt="StrataSeek 技术架构：文档入库与在线查询连接 PostgreSQL，向量和全文双路检索经 RRF 融合、可选重排与上下文扩展，返回证据、引用、事实和拒答建议。">
+  <img src="docs/assets/architecture.svg" width="640" alt="StrataSeek 技术架构：文档入库与在线查询连接 PostgreSQL，向量和全文双路检索经 RRF 融合、可选重排与上下文扩展，返回证据、引用、事实和拒答建议。">
 </p>
 
 <a id="设计思路与技术亮点"></a>
