@@ -120,15 +120,9 @@ asyncio.run(main())
 
 ## 技术架构
 
-```mermaid
-flowchart LR
-    A["文档接入"] --> B[("PostgreSQL + pgvector")]
-    Q["API / SDK"] --> C["鉴权与限流"]
-    B --> D["向量 + 全文检索"]
-    C --> D
-    D --> E["排名融合与可选重排"]
-    E --> F["引用、事实与拒答建议"]
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" width="100%" alt="StrataSeek 技术架构：文档入库与在线查询连接 PostgreSQL，向量和全文双路检索经 RRF 融合、可选重排与上下文扩展，返回证据、引用、事实和拒答建议。">
+</p>
 
 <a id="设计思路与技术亮点"></a>
 <a id="一次检索经过哪些步骤"></a>

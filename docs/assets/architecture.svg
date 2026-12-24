@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1180" width="1080" height="1180" role="img" aria-labelledby="title desc">
+  <title id="title">StrataSeek · 混合检索架构</title>
+  <desc id="desc">离线解析与分块后写入 PostgreSQL。在线查询经过鉴权与限流后，并行准备向量和关键词。两路检索在权限范围内召回，按加权 RRF 融合，可选重排。按父块去重、扩展上下文并绑定事实，交付原文、引用、上下文、事实、拒答建议和耗时。</desc>
+  <defs>
+    <linearGradient id="night" x2=".86" y2="1">
+      <stop stop-color="#062c39"/><stop offset=".32" stop-color="#09162c"/><stop offset=".7" stop-color="#0b1229"/><stop offset="1" stop-color="#201744"/>
+    </linearGradient>
+    <linearGradient id="flow">
+      <stop stop-color="#53f2d0"/><stop offset=".5" stop-color="#6fc9ff"/><stop offset="1" stop-color="#c9a1ff"/>
+    </linearGradient>
+    <linearGradient id="engine" x2=".9" y2=".32">
+      <stop stop-color="#103748"/><stop offset=".5" stop-color="#112643"/><stop offset="1" stop-color="#29254d"/>
+    </linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#96bcef" opacity=".16"/>
+    </pattern>
+    <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <style>
+      text { font-family: "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#f2f7ff; font-size:26px; font-weight:600 }
+      .detail { font-size:21px; font-weight:400; fill:#bccfe5 }
+      .tag { font:600 17px "SFMono-Regular",Consolas,monospace; letter-spacing:2px }
+      .mint { fill:#66f3d6 } .lilac { fill:#c8afff } .blue { fill:#8bdaff }
+      .line { fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:3 }
+      .icon { fill:none; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round }
+    </style>
+    <g id="arrow"><path d="M-7 -9L0 0 7 -9" class="line" stroke="#a2dcff"/></g>
+    <g id="wires" class="line">
+      <path stroke="#49e1c3" d="M282 354v14q0 14 14 14h230q14 0 14 14v12M282 627v13q0 16 16 16h226q16 0 16 16v10"/>
+      <path stroke="#b294ff" d="M798 354v14q0 14 -14 14H554q-14 0 -14 14v12M798 627v13q0 16 -16 16H556q-16 0 -16 16v10"/>
+      <path stroke="#82cfff" d="M540 781v45m0 105v49"/>
+    </g>
+    <path id="wave" d="M-36 786C80 820 59 962 222 987S315 1123 487 1204" fill="none" stroke="#33d6cb" stroke-width="1.2"/>
+    <g id="terrain" opacity=".24">
+      <use xlink:href="#wave"/><use xlink:href="#wave" y="12"/><use xlink:href="#wave" y="24"/>
+      <use xlink:href="#wave" y="36"/><use xlink:href="#wave" y="48"/><use xlink:href="#wave" y="60"/>
+      <use xlink:href="#wave" y="72"/><use xlink:href="#wave" y="84"/><use xlink:href="#wave" y="96"/>
+    </g>
+  </defs>
+  <rect width="1080" height="1180" rx="28" fill="url(#night)"/>
+  <rect width="1080" height="1180" rx="28" fill="url(#grid)"/>
+  <use xlink:href="#terrain"/>
+  <use xlink:href="#terrain" transform="translate(1080 1180) rotate(180)" opacity=".6"/>
+  <use xlink:href="#wires" filter="url(#bloom)" opacity=".68"/>
+  <use xlink:href="#wires"/>
+  <use xlink:href="#arrow" x="540" y="408"/><use xlink:href="#arrow" x="540" y="682"/>
+  <use xlink:href="#arrow" x="540" y="826"/><use xlink:href="#arrow" x="540" y="980"/>
+
+  <!-- Two independent entry paths -->
+  <g transform="translate(52 27)">
+    <path d="M0 28l29 15 29-15v8L29 51 0 36Z" fill="#b090ff"/>
+    <path d="M0 17l29 15 29-15v8L29 40 0 25Z" fill="#60b7ff"/>
+    <path d="M0 14L29 0l29 14-29 15Z" fill="#60f4d1"/>
+    <ellipse cx="27" cy="13" rx="9" ry="5" fill="none" stroke="#083043" stroke-width="3"/>
+    <path d="M34 17l8 4" stroke="#083043" stroke-width="3"/>
+  </g>
+  <text x="127" y="66" style="font:bold 38px Arial,sans-serif;letter-spacing:-1px">Strata<tspan fill="#72e4ed">Seek</tspan></text>
+  <text x="1028" y="61" text-anchor="end" class="tag blue">HYBRID RETRIEVAL</text>
+  <rect x="52" y="107" width="460" height="247" rx="22" fill="#0c2434" stroke="#297365" stroke-width="1.6"/>
+  <rect x="568" y="107" width="460" height="247" rx="22" fill="#1c1c39" stroke="#66578c" stroke-width="1.6"/>
+  <g class="icon" stroke="#66f3d6" transform="translate(84 131)">
+    <path d="M2 2h20l10 10v26H2ZM22 2v11h10M9 20h15M9 27h11"/>
+  </g>
+  <text x="138" y="159" class="mint">文档入库</text>
+  <text x="481" y="157" text-anchor="end" class="tag mint">INGEST</text>
+  <g class="icon" stroke="#c8afff" transform="translate(598 132)">
+    <path d="M2 3h35v26H17L7 37v-8H2ZM10 12h19M10 20h12"/>
+  </g>
+  <text x="653" y="159" class="lilac">在线查询</text>
+  <text x="997" y="157" text-anchor="end" class="tag lilac">QUERY</text>
+  <path d="M84 185H480M600 185H996" stroke="#9ac4e6" opacity=".22"/>
+  <g class="line" stroke-width="2">
+    <path d="M95 216v103" stroke="#307069"/><path d="M611 216v103" stroke="#584e85"/>
+  </g>
+  <g fill="#66f3d6"><circle cx="95" cy="217" r="5"/><circle cx="95" cy="267" r="5"/><circle cx="95" cy="317" r="5"/></g>
+  <g fill="#c8afff"><circle cx="611" cy="217" r="5"/><circle cx="611" cy="267" r="5"/><circle cx="611" cy="317" r="5"/></g>
+  <text x="120" y="225" class="detail">Markdown · TXT · DOCX</text>
+  <text x="120" y="275" class="detail">解析与父子分块 · 增量索引</text>
+  <text x="120" y="325" class="detail">中文分词 · 文本向量化</text>
+  <text x="636" y="225" class="detail">业务应用 · Python SDK</text>
+  <text x="636" y="275" class="detail">FastAPI 鉴权 · Redis 限流</text>
+  <text x="636" y="325" class="detail">并发生成查询向量与检索词</text>
+
+  <!-- PostgreSQL handles both recall paths -->
+  <rect x="52" y="416" width="976" height="211" rx="24" fill="url(#engine)" stroke="url(#flow)" stroke-width="2"/>
+  <g class="icon" stroke="#8bdaff" transform="translate(86 439)">
+    <ellipse cx="17" cy="7" rx="17" ry="7"/><path d="M0 7v23c0 9 34 9 34 0V7M0 18c0 9 34 9 34 0"/>
+  </g>
+  <text x="139" y="466">PostgreSQL + pgvector</text>
+  <text x="992" y="465" class="detail" text-anchor="end">两路均按集合、权限和元数据过滤</text>
+  <rect x="78" y="493" width="435" height="108" rx="16" fill="#081c2e"/>
+  <rect x="567" y="493" width="435" height="108" rx="16" fill="#131933"/>
+  <g transform="translate(103 515)" stroke="#5df4d5">
+    <path fill="none" stroke-width="1.8" opacity=".7" d="M5 40L24 12 48 29 68 6M24 12l4 45 20-28 20 26M5 40l23 17M48 29l20-23"/>
+    <g fill="#5df4d5"><circle cx="5" cy="40" r="4"/><circle cx="24" cy="12" r="5"/><circle cx="28" cy="57" r="4"/><circle cx="68" cy="6" r="4"/><circle cx="68" cy="55" r="4"/><circle cx="48" cy="29" r="6"/></g>
+    <circle cx="48" cy="29" r="13" fill="none" opacity=".6"/>
+  </g>
+  <text x="199" y="538" class="mint">向量检索</text>
+  <text x="199" y="575" class="detail">HNSW · 余弦距离</text>
+  <g transform="translate(597 524)" fill="#bbb0fc">
+    <rect width="68" height="8" rx="4" opacity=".35"/><rect y="20" width="57" height="8" rx="4" opacity=".35"/><rect y="40" width="68" height="8" rx="4" opacity=".35"/>
+    <rect width="27" height="8" rx="4"/><rect x="28" y="20" width="25" height="8" rx="4"/><rect x="10" y="40" width="27" height="8" rx="4"/>
+  </g>
+  <text x="693" y="538" class="lilac">全文检索</text>
+  <text x="693" y="575" class="detail">GIN · 关键词匹配</text>
+
+  <!-- Ranking, expansion and output -->
+  <rect x="214" y="690" width="652" height="91" rx="20" fill="#132a46" stroke="#548fc1" stroke-width="1.6"/>
+  <g transform="translate(253 715)" class="line" stroke="#8bdaff"><path d="M0 4h6c13 0 10 17 22 17h15M0 38h6c13 0 10-17 22-17M35 13l8 8-8 8"/></g>
+  <text x="325" y="745">加权 RRF 融合</text>
+  <path d="M539 735h49m-8 -7 8 7-8 7" class="line" stroke="#7db6d3"/>
+  <text x="619" y="745">可选 Rerank 重排</text>
+  <rect x="151" y="834" width="778" height="97" rx="20" fill="#141e39" stroke="#625f98" stroke-width="1.6"/>
+  <g class="icon" stroke="#b9a3ff" transform="translate(193 862)"><path d="M0 11L21 0l21 11-21 11ZM0 20l21 11 21-11M0 29l21 11 21-11"/></g>
+  <text x="266" y="892">父块去重</text>
+  <path d="M404 882h42m-8 -7 8 7-8 7M655 882h42m-8 -7 8 7-8 7" class="line" stroke="#918bd4"/>
+  <text x="480" y="892">上下文扩展</text>
+  <text x="731" y="892">事实绑定</text>
+  <rect x="52" y="988" width="976" height="146" rx="22" fill="url(#engine)" stroke="url(#flow)" stroke-width="2"/>
+  <path d="M373 1017v88M700 1017v88" stroke="#91c5e6" stroke-opacity=".27"/>
+  <g text-anchor="middle">
+    <text x="213" y="1049" class="mint">原文与引用</text>
+    <text x="213" y="1091" class="detail">来源文档 · 字符区间</text>
+    <text x="537" y="1049" class="blue">上下文与事实</text>
+    <text x="537" y="1091" class="detail">原文片段 · 数值核验状态</text>
+    <text x="864" y="1049" class="lilac">检索反馈</text>
+    <text x="864" y="1091" class="detail">拒答建议 · 分阶段耗时</text>
+  </g>
+</svg>
